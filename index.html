@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XH_VIP</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#141414;
+            color:white;
+        }
+
+        .navbar{
+            background:black;
+            padding:20px;
+        }
+
+        .logo{
+            color:red;
+            font-size:32px;
+            font-weight:bold;
+        }
+
+        .container{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:90vh;
+        }
+
+        .box{
+            background:rgba(0,0,0,0.85);
+            padding:30px;
+            width:350px;
+            border-radius:10px;
+            text-align:center;
+        }
+
+        h2{
+            margin-bottom:15px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin:6px 0;
+            border:none;
+            border-radius:5px;
+            background:#333;
+            color:white;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:10px;
+            background:red;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#cc0000;
+        }
+
+        #output{
+            margin-top:15px;
+            text-align:left;
+        }
+
+        .hidden{
+            display:none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">XH_VIP</div>
+</div>
+
+<div class="container">
+
+    <div class="box">
+
+        <h2>Login</h2>
+
+        <input type="email" id="email" placeholder="Email">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Sign In</button>
+
+        <div id="formSection" class="hidden">
+
+            <h2>About You</h2>
+
+            <input type="text" id="name" placeholder="Name">
+
+            <input type="number" id="age" placeholder="Age">
+
+            <input type="text" id="food" placeholder="Favorite Food">
+
+            <input type="text" id="hobby" placeholder="Hobby">
+
+            <input type="text" id="game" placeholder="Favorite Game">
+
+            <input type="text" id="color" placeholder="Favorite Color">
+
+            <button onclick="showInfo()">Continue</button>
+
+        </div>
+
+        <div id="output"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+function login(){
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    if(email === "" || password === ""){
+        alert("Fill all login fields!");
+        return;
+    }
+
+    document.getElementById("formSection").classList.remove("hidden");
+
+}
+
+function showInfo(){
+
+    let name = document.getElementById("name").value;
+    let age = parseInt(document.getElementById("age").value);
+    let food = document.getElementById("food").value;
+    let hobby = document.getElementById("hobby").value;
+    let game = document.getElementById("game").value;
+    let color = document.getElementById("color").value;
+
+    let ageText = "";
+
+    if(age >= 13 && age <= 18){
+        ageText = "Teenager";
+    } else if(age >= 19){
+        ageText = "Adult";
+    } else {
+        ageText = "Child";
+    }
+
+    document.getElementById("output").innerHTML = `
+        <hr><br>
+        <p>Hello ${name}</p>
+        <p>Status: ${ageText}</p>
+        <p>🍔 Food: ${food}</p>
+        <p>🎮 Hobby: ${hobby}</p>
+        <p>🕹 Game: ${game}</p>
+        <p>🎨 Color: ${color}</p>
+        <br>
+        <p>Welcome to XH_VIP 🎬</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
